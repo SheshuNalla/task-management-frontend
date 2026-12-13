@@ -12,7 +12,7 @@ export function DashboardPage() {
   const cards = [
     { title: "Total Tasks", value: stats?.totalTasks ?? 0 },
     { title: "Backlog", value: stats?.backlog ?? 0 },
-    { title: "Pending", value: stats?.pending ?? 0 },
+    { title: "In Progress", value: stats?.inProgress ?? 0 },
     { title: "Completed", value: stats?.completed ?? 0 },
   ];
 
@@ -27,10 +27,13 @@ export function DashboardPage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-3xl font-bold">
-              {user?.role === "admin" ? "Admin Dashboard" : "My Dashboard"}
+              {user?.role === "admin" ? "Admin Dashboard" : "My Workspace"}
             </h1>
+
             <p className="mt-2 text-muted-foreground">
-              Welcome back, {user?.name}.
+              {user?.role === "admin"
+                ? "Manage tasks, assignments and team progress."
+                : "View your assigned tasks and track your progress."}
             </p>
           </div>
 

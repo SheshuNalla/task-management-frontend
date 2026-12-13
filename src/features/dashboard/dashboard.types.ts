@@ -1,10 +1,9 @@
 export interface DashboardStats {
   totalTasks: number;
   backlog: number;
-  pending: number;
+  inProgress: number;
   completed: number;
 }
-
 export interface DashboardApiResponse {
   success: boolean;
   message: string;

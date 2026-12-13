@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { tasksApi } from "./tasks.api";
-import type { CreateTaskPayload } from "./tasks.types";
+import type { CreateTaskPayload, TaskStatus } from "./tasks.types";
 
 export function useTasks() {
   return useQuery({
@@ -37,7 +37,7 @@ export function useUpdateTaskStatus() {
       status,
     }: {
       taskId: string;
-      status: "backlog" | "pending" | "completed";
+      status: TaskStatus;
     }) => tasksApi.updateTaskStatus(taskId, { status }),
 
     onSuccess: () => {
@@ -48,6 +48,47 @@ export function useUpdateTaskStatus() {
 
     onError: () => {
       toast.error("Failed to update task status");
+    },
+  });
+}
+export function useAssignTask() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({
+      taskId,
+      assignedTo,
+    }: {
+      taskId: string;
+      assignedTo: string;
+    }) => tasksApi.assignTask(taskId, { assignedTo }),
+
+    onSuccess: () => {
+      toast.success("Task reassigned successfully");
+      queryClient.invalidateQueries({ queryKey: ["tasks"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
+    },
+
+    onError: () => {
+      toast.error("Failed to reassign task");
+    },
+  });
+}
+
+export function useDeleteTask() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: tasksApi.deleteTask,
+
+    onSuccess: () => {
+      toast.success("Task deleted successfully");
+      queryClient.invalidateQueries({ queryKey: ["tasks"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
+    },
+
+    onError: () => {
+      toast.error("Failed to delete task");
     },
   });
 }

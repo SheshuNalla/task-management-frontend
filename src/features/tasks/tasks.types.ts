@@ -1,4 +1,4 @@
-export type TaskStatus = "backlog" | "pending" | "completed";
+export type TaskStatus = "backlog" | "in_progress" | "completed";
 
 export interface Task {
   id: string;
