@@ -2,6 +2,8 @@ import { useAuth } from "@/features/auth/auth.context";
 import { useDashboard } from "./use-dashboard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { CreateTaskForm } from "@/features/tasks/create-task-form";
+import { TaskList } from "@/features/tasks/task-list";
 
 export function DashboardPage() {
   const { user, logout } = useAuth();
@@ -61,6 +63,12 @@ export function DashboardPage() {
             ))}
           </section>
         )}
+        {user?.role === "admin" && (
+            <section>
+                <CreateTaskForm />
+            </section>
+        )}
+        <TaskList />
       </div>
     </main>
   );
