@@ -2,7 +2,6 @@
 import { useAuth } from "@/features/auth/auth.context";
 import { useDashboard } from "./use-dashboard";
 
-import { CreateTaskForm } from "@/features/tasks/create-task-form";
 import { TaskList } from "@/features/tasks/task-list";
 
 import { DashboardNavbar } from "./components/dashboard-navbar";
@@ -29,7 +28,7 @@ export function DashboardPage() {
           totalTasks={stats?.totalTasks ?? 0}
           completed={stats?.completed ?? 0}
         />
-
+        
         {/* Statistics Cards */}
         <DashboardStats
           stats={stats}
@@ -38,24 +37,6 @@ export function DashboardPage() {
         />
 
         {/* Create Task */}
-        {isAdmin && (
-          <section
-            id="create-task"
-            className="scroll-mt-24 space-y-4"
-          >
-            <div>
-              <h2 className="text-lg font-semibold">
-                Create New Task
-              </h2>
-
-              <p className="text-sm text-muted-foreground">
-                Create a task and assign it to a team member.
-              </p>
-            </div>
-
-            <CreateTaskForm />
-          </section>
-        )}
 
         {/* Task Board */}
         <section id="task-board" className="scroll-mt-24">

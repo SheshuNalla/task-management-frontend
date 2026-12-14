@@ -1,6 +1,6 @@
 
 import { Card, CardContent } from "@/components/ui/card";
-
+import { CreateTaskDialog } from "@/features/tasks/components/create-task-dialog";
 interface DashboardOverviewProps {
   userName?: string;
   isAdmin: boolean;
@@ -22,16 +22,23 @@ export function DashboardOverview({
   return (
     <>
       {/* Welcome Section */}
-      <section id="overview" className="scroll-mt-24">
-        <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
-          Welcome back, {userName}!
-        </h1>
+      <section
+        id="overview"
+        className="flex items-center justify-between gap-4 scroll-mt-24"
+      >
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
+            Welcome back, {userName}!
+          </h1>
 
-        <p className="mt-2 text-sm text-muted-foreground">
-          {isAdmin
-            ? "Here's an overview of your team's task progress."
-            : "Here's an overview of your assigned tasks."}
-        </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {isAdmin
+              ? "Here's an overview of your team's task progress."
+              : "Here's an overview of your assigned tasks."}
+          </p>
+        </div>
+
+        {isAdmin && <CreateTaskDialog />}
       </section>
 
       {/* Completion Progress */}
